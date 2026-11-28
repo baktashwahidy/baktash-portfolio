@@ -38,18 +38,14 @@ export function ShopDestination({
   focus,
 }: ShopDestinationProps) {
   return (
-    <main className="page-shell min-h-[calc(100svh-84px)] pt-24 sm:pt-28 lg:pt-32">
+    <article className="page-shell pt-12 sm:pt-16">
       {/* Hero */}
       <section>
         <div className="grid gap-6 pt-4 lg:grid-cols-[minmax(9rem,1fr)_minmax(0,3fr)] lg:gap-8">
-          <p className="eyebrow">
-            {index} / Shop
-          </p>
+          <p className="eyebrow">{index} / Shop</p>
 
           <div>
-            <p className="eyebrow text-signal">
-              Printed & Personalized
-            </p>
+            <p className="eyebrow text-signal">Printed & Personalized</p>
 
             <h1 className="display-lg mt-6 max-w-5xl">
               {name}
@@ -71,9 +67,7 @@ export function ShopDestination({
       <section className="mt-24 sm:mt-32">
         <div className="grid gap-10 border-t border-ink/20 pt-5 lg:grid-cols-[minmax(9rem,1fr)_minmax(0,3fr)] lg:gap-8">
           <div>
-            <p className="eyebrow">
-              01 / What we make
-            </p>
+            <p className="eyebrow">01 / What we make</p>
 
             <h2 className="display-md mt-6 max-w-3xl">
               Printed pieces made to feel personal.
@@ -89,9 +83,7 @@ export function ShopDestination({
                   <article className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
                     <div
                       className={`relative aspect-[16/10] overflow-hidden rounded-[24px] bg-ink/5 ${
-                        isOffset
-                          ? "lg:order-2 lg:col-span-7"
-                          : "lg:col-span-8"
+                        isOffset ? "lg:order-2 lg:col-span-7" : "lg:col-span-8"
                       }`}
                     >
                       <Image
@@ -111,9 +103,7 @@ export function ShopDestination({
                       }`}
                     >
                       <div className="flex items-center justify-between border-t border-ink/20 pt-3">
-                        <p className="eyebrow text-quiet">
-                          0{itemIndex + 1}
-                        </p>
+                        <p className="eyebrow text-quiet">0{itemIndex + 1}</p>
                       </div>
 
                       <div>
@@ -143,9 +133,7 @@ export function ShopDestination({
       <section className="mt-24 border-t border-ink/20 pt-5 sm:mt-32">
         <div className="grid gap-10 lg:grid-cols-[minmax(9rem,1fr)_minmax(0,3fr)] lg:gap-8">
           <div>
-            <p className="eyebrow">
-              02 / Coming to the shop
-            </p>
+            <p className="eyebrow">02 / Coming to the shop</p>
           </div>
 
           <div>
@@ -154,8 +142,8 @@ export function ShopDestination({
             </h2>
 
             <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-quiet">
-              IMKON SHOP is being developed as a separate destination for
-              custom products, printed pieces, and future collections.
+              IMKON SHOP is being developed as a separate destination for custom
+              products, printed pieces, and future collections.
             </p>
           </div>
         </div>
@@ -164,36 +152,25 @@ export function ShopDestination({
       {/* Contact / CTA */}
       <section className="mt-24 border-t border-ink/20 pt-5 pb-20 sm:mt-32">
         <div className="grid gap-8 lg:grid-cols-[minmax(9rem,1fr)_minmax(0,3fr)] lg:gap-8">
-          <p className="eyebrow">
-            IMKON SHOP
-          </p>
+          <p className="eyebrow">IMKON SHOP</p>
 
           <div>
-            <h2 className="display-md max-w-4xl">
-              Create something personal.
-            </h2>
+            <h2 className="display-md max-w-4xl">Create something personal.</h2>
 
             <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-quiet">
-              Custom products and personalized designs are being prepared
-              for the shop.
+              Custom products and personalized designs are being prepared for
+              the shop.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-5">
-              <a
-                href="/#contact"
-                className="text-link hover:text-signal"
-              >
+              <a href="/#contact" className="text-link hover:text-signal">
                 Contact us
-                <ArrowUpRight
-                  aria-hidden
-                  size={15}
-                  strokeWidth={1.8}
-                />
+                <ArrowUpRight aria-hidden size={15} strokeWidth={1.8} />
               </a>
             </div>
           </div>
         </div>
       </section>
-    </main>
+    </article>
   );
 }

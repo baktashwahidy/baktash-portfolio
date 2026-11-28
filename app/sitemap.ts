@@ -22,6 +22,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    {
+      url: baseUrl + "/services/motion-graphics",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...projectUrls,
     {
       url: `${baseUrl}/imkon`,

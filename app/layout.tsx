@@ -1,184 +1,91 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-
 import { Footer } from "@/components/layout/Footer";
 import { Navigation } from "@/components/layout/Navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { siteConfig } from "@/data/site";
+import { siteConfig, siteUrl } from "@/data/site";
 
-const siteUrl = "https://www.baktashwahidy.com";
-const personId = `${siteUrl}/#person`;
-const websiteId = `${siteUrl}/#website`;
-
-const socialProfiles = siteConfig.socialLinks.map((social) => social.href);
-
-const seoDescription =
-  "Baktash Wahidy is a Brand Identity and Social Media Designer specializing in Arabic and English branding, logo design, visual identity, and social media design.";
-
+const title = siteConfig.title + " | " + siteConfig.name;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-
-  title: {
-    default: "Baktash Wahidy | Brand Identity Designer & Social Media Designer",
-    template: "%s | Baktash Wahidy",
-  },
-
-  description: seoDescription,
-
-  applicationName: "Baktash Wahidy",
-  authors: [{ name: "Baktash Wahidy", url: siteUrl }],
-  creator: "Baktash Wahidy",
-  publisher: "Baktash Wahidy",
-  category: "Design",
-
-  alternates: {
-    canonical: siteUrl,
-  },
-
+  title: { default: title, template: "%s | Baktash Wahidy" },
+  description: siteConfig.description,
+  authors: [{ name: siteConfig.name, url: siteUrl }],
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+    googleBot: { "max-image-preview": "large", "max-video-preview": -1 },
   },
-
   openGraph: {
+    title,
+    description: siteConfig.description,
     type: "website",
-    url: siteUrl,
-    siteName: "Baktash Wahidy",
-    title: "Baktash Wahidy | Brand Identity Designer & Social Media Designer",
-    description: seoDescription,
     locale: "en_US",
-
+    siteName: siteConfig.name,
+    url: siteUrl,
     images: [
       {
-        url: "/images/projects/Baktash.jpg",
+        url: "/images/portfolio-share.jpg",
         width: 1200,
-        height: 1200,
-        alt: "Baktash Wahidy, Brand Identity Designer",
+        height: 630,
+        alt: "Baktash Wahidy, video editor and motion graphics designer",
       },
     ],
   },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "Baktash Wahidy | Brand Identity Designer & Social Media Designer",
-    description: seoDescription,
-    images: ["/images/projects/Baktash.jpg"],
-  },
-
+  twitter: { card: "summary_large_image" },
   icons: {
-    icon: [
-      {
-        url: "/icons/favicon-48.png",
-        sizes: "48x48",
-        type: "image/png",
-      },
-      {
-        url: "/icons/favicon-96.png",
-        sizes: "96x96",
-        type: "image/png",
-      },
-    ],
-    apple: "/icons/apple-touch-icon.png",
     shortcut: "/icons/favicon.ico",
+    apple: "/icons/apple-touch-icon.png",
   },
-
   manifest: "/site.webmanifest",
 };
 
-const personSchema = {
-  "@type": "Person",
-  "@id": personId,
-
-  name: "Baktash Wahidy",
-
-  alternateName: [
-    "Baktash",
-    "Baktash Wahedy",
-    "Baktash Wahdy",
-    "Baktash Wahidi",
-    "Baktash Wahedi",
-    "Baktash Wahidy",
-    "بکتاش وحیدی",
-    "بکتاش واحدی",
-    "بکتاش وهیدی",
-  ],
-
-  url: siteUrl,
-
-  image: `${siteUrl}/images/projects/Baktash.jpg`,
-
-  jobTitle: "Brand Identity Designer & Social Media Designer",
-
-  description: seoDescription,
-
-  email: `mailto:${siteConfig.email}`,
-
-  knowsAbout: [
-    "Brand identity design",
-    "Visual identity design",
-    "Logo design",
-    "Social media branding",
-    "Arabic branding",
-    "English branding",
-    "Packaging design",
-    "Pitch deck design",
-    "Marketing design",
-  ],
-
-  sameAs: socialProfiles,
-};
-
-const websiteSchema = {
-  "@type": "WebSite",
-  "@id": websiteId,
-
-  url: siteUrl,
-
-  name: "Baktash Wahidy",
-
-  alternateName: [
-    "Baktash",
-    "Baktash Wahidy Portfolio",
-  ],
-
-  description: seoDescription,
-
-  inLanguage: "en",
-
-  publisher: {
-    "@id": personId,
-  },
-};
-
-const rootSchema = {
-  "@context": "https://schema.org",
-
-  "@graph": [
-    personSchema,
-    websiteSchema,
-  ],
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{ children: ReactNode }>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en">
+      <head>
+        <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body>
-        <JsonLd data={rootSchema} />
-
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "Person",
+                "@id": siteUrl + "/#person",
+                name: siteConfig.name,
+                alternateName: ["Baktash", "بکتاش وحیدی"],
+                url: siteUrl,
+                sameAs: siteConfig.socialLinks
+                  .filter((link) =>
+                    ["Contra", "Preply", "Freelancer"].includes(link.label),
+                  )
+                  .map((link) => link.href),
+                image: siteUrl + "/images/portrait-900.webp",
+                jobTitle: siteConfig.title,
+                description: siteConfig.description,
+                email: siteConfig.email,
+              },
+              {
+                "@type": "WebSite",
+                "@id": siteUrl + "/#website",
+                url: siteUrl,
+                name: siteConfig.name,
+                inLanguage: "en",
+                publisher: { "@id": siteUrl + "/#person" },
+              },
+            ],
+          }}
+        />
         <Navigation />
-
-        <main>{children}</main>
-
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

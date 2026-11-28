@@ -1,19 +1,22 @@
-# Baktash Portfolio
+# Baktash Wahidy portfolio
 
-Premium Next.js portfolio for Baktash, structured so the personal site, IMKON agency, and IMKON SHOP can evolve independently.
+Next.js App Router portfolio for video editing, motion graphics, and Arabic and English video advertising. The archive includes two independent motion concepts and the existing graphic design work.
 
 ## Run locally
 
-```powershell
-pnpm install
-pnpm dev
+Use the checked-in npm lockfile.
+
+```sh
+npm ci
+npm run dev
 ```
 
-Use `pnpm build` for a production build and `pnpm check` for TypeScript validation.
+Use `npm run check` for TypeScript, `npm run build` for a production build, and `npm start` to serve that build.
 
-## Content handoff
+## Content
 
-- Update contact details and social profile URLs in `data/site.ts`.
-- Add, remove, or edit project case studies in `data/projects.ts`; page components consume the typed data through `lib/projects.ts`.
-- Replace the supplied SVG concept art in `public/images/projects/` with production artwork as it becomes available.
-- IMKON and IMKON SHOP have independent routes (`/imkon`, `/shop`) and a shared future-destination component, ready to be developed without reworking the portfolio shell.
+- Edit contact information and services in `data/site.ts`. The homepage uses the original portrait in `public/images/_Cover.png` through responsive WebP derivatives.
+- Maintain project descriptions, images, film descriptions, and media URLs in `data/projects.ts`. The two featured films are selected in `lib/projects.ts`. The other projects populate the two scrolling rows.
+- The original academy and shop remain available at `/imkon` and `/shop`.
+
+See [release checks](SEO-SETUP.md) and the [redesign report](docs/redesign/README.md).

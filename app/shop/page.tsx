@@ -12,11 +12,11 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "IMKON Shop | Printed & Personalized Design Goods",
-    description:
-      "Printed and personalized design goods from IMKON Shop.",
+    description: "Printed and personalized design goods from IMKON Shop.",
     url: "https://www.baktashwahidy.com/shop",
     siteName: "Baktash Wahidy",
     type: "website",
+    images: ["/imkon/shop/metal-art-print.jpg"],
   },
 };
 

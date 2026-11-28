@@ -1,16 +1,36 @@
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { siteConfig } from "@/data/site";
+
 export function Footer() {
   return (
-    <footer className="-mt-8 flex min-h-[145px] flex-col justify-end bg-canvas pb-6 pt-8 text-ink sm:min-h-[160px] sm:pb-7 sm:pt-8">
-      <div className="page-shell">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <p className="text-[clamp(2.5rem,6vw,5rem)] font-bold leading-[0.88] tracking-[-0.065em]">
-            Baktash Wahidy
-            <span className="text-signal">.</span>
+    <footer className="page-shell closing" id="contact">
+      <div className="contact-row">
+        <div>
+          <p className="byline">
+            <span aria-hidden="true" />
+            Dubai · Working worldwide
           </p>
-
-          <p className="eyebrow text-ink/45 sm:pb-1">
-            © {new Date().getFullYear()} Baktash Wahidy · Brand identity & social media designer. All rights reserved.
-          </p>
+          <h2>Have a film in mind?</h2>
+        </div>
+        <a className="email-action" href={"mailto:" + siteConfig.email}>
+          {siteConfig.email}
+          <ArrowUpRight size={20} aria-hidden="true" />
+        </a>
+      </div>
+      <div className="social-row">
+        {siteConfig.socialLinks.map((link) => (
+          <a key={link.label} href={link.href}>
+            {link.label}
+            <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+      <div className="colophon">
+        <span>© {new Date().getFullYear()} Baktash Wahidy</span>
+        <div>
+          <Link href="/imkon">IMKON Academy</Link>
+          <Link href="/shop">IMKON Shop</Link>
         </div>
       </div>
     </footer>

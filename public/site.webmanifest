@@ -1,11 +1,11 @@
 {
   "name": "Baktash Wahidy",
   "short_name": "Baktash",
-  "description": "Baktash Wahidy, Brand Identity Designer and Social Media Designer.",
+  "description": "Video editing, motion graphics, and Arabic and English video ads by Baktash Wahidy.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f3ee",
-  "theme_color": "#f5f3ee",
+  "background_color": "#141414",
+  "theme_color": "#141414",
   "icons": [
     {
       "src": "/icons/favicon-192.png",

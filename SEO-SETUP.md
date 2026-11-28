@@ -1,35 +1,18 @@
-# Baktash Wahidy SEO deployment checklist
+# Portfolio release and Search Console
 
-## What was changed
+The canonical origin is `https://www.baktashwahidy.com`. Next.js generates the sitemap from the project archive and serves robots.txt. The application permanently redirects the apex hostname to www and the historical shop URL to /shop. Existing project paths are preserved.
 
-- Stronger page titles and meta descriptions.
-- Self-referencing canonical URLs using `www.baktashwahidy.com`.
-- Open Graph and Twitter metadata.
-- Index/follow robots directives.
-- Person + WebSite + ProfilePage + CreativeWork structured data.
-- Name variants for entity disambiguation, including common Latin spellings and Arabic/Persian-script variants.
-- All portfolio project URLs added to the XML sitemap.
-- Clearer full-name signals in visible page content.
-- Better metadata for portfolio case-study pages.
-- `robots.txt` points to the canonical sitemap.
+## At publication
 
-## After deployment
+1. Deploy the production build through the existing hosting workflow. Confirm certificates and HTTP-to-HTTPS handling for both www and the apex host at the deployment edge.
+2. Set `PHASE_SHIFT_PUBLISHED_AT` and `SIGNAL_RADIO_PUBLISHED_AT` to the actual ISO 8601 first-publication timestamps, including the time zone, for the two new films. Rebuild to include the dates in each statically generated VideoObject.
+3. Fetch the production homepage, sitemap, robots file, motion graphics service page, and both watch pages. Check the poster, MP4, canonical URL, social image, redirects, and 404 response using the public domain.
+4. Use Google's Rich Results Test on both published watch pages. The local checks cover parseable JSON-LD, breadcrumb positions, video names, durations, media paths, and visible native players. Google evaluates eligibility using the published page.
 
-1. Open Google Search Console and verify `baktashwahidy.com` as a Domain property.
-2. Submit:
-   `https://www.baktashwahidy.com/sitemap.xml`
-3. Use URL Inspection for:
-   - `https://www.baktashwahidy.com/`
-   - `https://www.baktashwahidy.com/work`
-   - each `/work/<slug>` page
-   Request indexing after the final deployment.
-4. Verify the same domain in Bing Webmaster Tools and submit the sitemap.
-5. Enable/submit IndexNow in Bing Webmaster Tools for updated URLs.
-6. Keep the same canonical domain everywhere. The project uses `https://www.baktashwahidy.com`.
-7. Build and deploy normally. The source project passes TypeScript checking. A production build must be run in an environment with the correct Linux Next.js SWC binary available.
+## With property access
 
-## Important SEO limitation
+- Open the verified domain property in Google Search Console. Preserve existing verification records. If a domain property still needs verification, complete Google's DNS challenge with the domain owner.
+- Submit `https://www.baktashwahidy.com/sitemap.xml`. Use URL Inspection and its live test on the homepage, /services/motion-graphics, /work/phase-shift, and /work/signal-radio. Request indexing after confirming Google can reach the pages and media.
+- Review Page indexing, Video indexing, and Core Web Vitals as data becomes available. Field targets at the 75th percentile are LCP ≤ 2.5 seconds, INP ≤ 200 milliseconds, and CLS ≤ 0.1.
 
-Search engines do not provide a guaranteed way to force a page to rank for every typo or every language query. The implementation gives search engines strong entity and relevance signals, but ranking and indexing remain algorithmic.
-
-Do not add a hidden block of repeated keywords. Google explicitly treats keyword stuffing as spam. The name variants are used as entity signals instead.
+[Google video search guidance](https://developers.google.com/search/docs/appearance/video) · [Core Web Vitals field thresholds](https://web.dev/articles/vitals)

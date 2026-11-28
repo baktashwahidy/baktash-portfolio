@@ -1,6 +1,6 @@
 "use client";
 
-import { type RefObject, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 
 type MarkKind = "dot" | "square" | "bar" | "crop" | "plus" | "grid" | "glyph";
 
@@ -25,10 +25,6 @@ type Ripple = {
   y: number;
   startedAt: number;
   strength: number;
-};
-
-type HeroPatternProps = {
-  containerRef: RefObject<HTMLElement | null>;
 };
 
 const INTERACTION_QUERY = "(pointer: fine) and (prefers-reduced-motion: no-preference)";
@@ -68,12 +64,12 @@ function quietZoneOpacity(x: number, y: number, width: number, height: number) {
   return opacity;
 }
 
-function createMarks(width: number, height: number, interactive: boolean) {
+function createMarks(width: number, height: number) {
   const random = createRandom();
-  const densityLimit = interactive ? 3000 : 1600;
+  const densityLimit = 3000;
   const preferredSpacing = width < 640 ? 18 : width < 1024 ? 20 : 21;
   const densitySpacing = Math.sqrt((width * height) / densityLimit);
-  const spacing = Math.max(preferredSpacing, densitySpacing) * (interactive ? 1 : 1.14);
+  const spacing = Math.max(preferredSpacing, densitySpacing);
   const columns = Math.ceil(width / spacing) + 2;
   const rows = Math.ceil(height / spacing) + 2;
   const marks: Mark[] = [];
@@ -182,12 +178,12 @@ function drawMark(context: CanvasRenderingContext2D, mark: Mark, ink: string) {
   context.restore();
 }
 
-export function HeroPattern({ containerRef }: HeroPatternProps) {
+export function HeroPattern() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const container = containerRef.current;
+    const container = canvas?.parentElement;
 
     if (!canvas || !container) return;
 
@@ -248,14 +244,9 @@ export function HeroPattern({ containerRef }: HeroPatternProps) {
       const elapsed = lastFrameTime ? Math.min(time - lastFrameTime, 34) : 16.7;
       const frameFactor = elapsed / 16.7;
       const easing = 1 - Math.pow(0.84, frameFactor);
-      const idle = time - pointer.lastMovedAt;
-      if (idle >= 460) {
-        ripples = [];
-        energy = 0;
-        resetMarks();
-        clearAndDraw();
-        return;
-      }
+      // Position responds immediately; opacity has a longer release.
+      const attack = 1 - Math.exp(-elapsed / 84);
+      const release = 1 - Math.exp(-elapsed / 138);
       const isMoving = isInteractive && pointer.hasPosition && time - pointer.lastMovedAt < 120;
       const radius = clamp(Math.min(width, height) * 0.25, 120, 220);
       const waveTime = time * 0.0105;
@@ -297,8 +288,9 @@ export function HeroPattern({ containerRef }: HeroPatternProps) {
           const age = time - ripple.startedAt;
           const deltaX = mark.x - ripple.x;
           const deltaY = mark.y - ripple.y;
-          const distance = Math.hypot(deltaX, deltaY);
           const travel = age * 0.34;
+          if (Math.abs(deltaX) > travel + 42 || Math.abs(deltaY) > travel + 42) return;
+          const distance = Math.hypot(deltaX, deltaY);
           const band = Math.max(0, 1 - Math.abs(distance - travel) / 42);
 
           if (band === 0) return;
@@ -320,14 +312,14 @@ export function HeroPattern({ containerRef }: HeroPatternProps) {
         mark.offsetY += (targetY - mark.offsetY) * easing;
         mark.rotationOffset += (targetRotation - mark.rotationOffset) * easing;
         mark.scale += (targetScale - mark.scale) * easing;
-        mark.alpha += (targetAlpha - mark.alpha) * easing;
+        mark.alpha += (targetAlpha - mark.alpha) * (targetAlpha > mark.alpha ? attack : release);
 
         if (
           Math.abs(targetX - mark.offsetX) > 0.025 ||
           Math.abs(targetY - mark.offsetY) > 0.025 ||
           Math.abs(targetRotation - mark.rotationOffset) > 0.002 ||
           Math.abs(targetScale - mark.scale) > 0.002 ||
-          Math.abs(targetAlpha - mark.alpha) > 0.002
+          mark.alpha > 0.002
         ) {
           isSettling = true;
         }
@@ -338,6 +330,8 @@ export function HeroPattern({ containerRef }: HeroPatternProps) {
 
       if (isMoving || ripples.length > 0 || isSettling || energy > 0.01) {
         frameId = window.requestAnimationFrame(drawFrame);
+      } else {
+        lastFrameTime = 0;
       }
     };
 
@@ -351,16 +345,16 @@ export function HeroPattern({ containerRef }: HeroPatternProps) {
       width = Math.max(1, Math.round(bounds.width));
       height = Math.max(1, Math.round(bounds.height));
       pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.round(width * pixelRatio);
-      canvas.height = Math.round(height * pixelRatio);
-      marks = createMarks(width, height, isInteractive);
+      canvas.width = isInteractive ? Math.round(width * pixelRatio) : 0;
+      canvas.height = isInteractive ? Math.round(height * pixelRatio) : 0;
+      marks = isInteractive ? createMarks(width, height) : [];
       ripples = [];
       lastFrameTime = 0;
       clearAndDraw();
     };
 
     const handlePointerMove = (event: PointerEvent) => {
-      if (!isInteractive || event.pointerType !== "mouse") return;
+      if (!isInteractive || !isVisible || event.pointerType !== "mouse") return;
 
       const bounds = container.getBoundingClientRect();
       const nextX = event.clientX - bounds.left;
@@ -463,7 +457,7 @@ export function HeroPattern({ containerRef }: HeroPatternProps) {
       mediaQuery.removeEventListener("change", handleMediaChange);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [containerRef]);
+  }, []);
 
-  return <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 z-0 h-full w-full" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="hero-pattern" />;
 }

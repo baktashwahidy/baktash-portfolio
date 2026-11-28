@@ -33,7 +33,6 @@ type FutureDestinationProps = {
   focus: readonly AcademyItem[];
   formats: readonly AcademyItem[];
   instructors?: readonly AcademyPerson[];
-  students?: readonly AcademyPerson[];
 };
 
 export function FutureDestination({
@@ -44,21 +43,16 @@ export function FutureDestination({
   focus,
   formats,
   instructors = [],
-  students = [],
 }: FutureDestinationProps) {
   return (
-    <main className="page-shell min-h-[calc(100svh-84px)] pt-24 sm:pt-28 lg:pt-32">
+    <article className="page-shell pt-12 sm:pt-16">
       {/* Hero */}
       <section>
         <div className="grid gap-6 pt-4 lg:grid-cols-[minmax(9rem,1fr)_minmax(0,3fr)] lg:gap-8">
-          <p className="eyebrow">
-            {index} / Academy
-          </p>
+          <p className="eyebrow">{index} / Academy</p>
 
           <div>
-            <p className="eyebrow text-cobalt">
-              Practical Education
-            </p>
+            <p className="eyebrow text-cobalt">Practical Education</p>
 
             <h1 className="display-lg mt-6 max-w-5xl">
               {name}
@@ -80,9 +74,7 @@ export function FutureDestination({
       <section className="mt-24 sm:mt-32">
         <div className="grid gap-10 border-t border-ink/20 pt-5 lg:grid-cols-[minmax(9rem,1fr)_minmax(0,3fr)] lg:gap-8">
           <div>
-            <p className="eyebrow">
-              01 / What you can learn
-            </p>
+            <p className="eyebrow">01 / What you can learn</p>
 
             <h2 className="display-md mt-6 max-w-3xl">
               Build practical skills for modern creative work.
@@ -98,9 +90,7 @@ export function FutureDestination({
                   <article className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
                     <div
                       className={`relative aspect-[16/10] overflow-hidden rounded-[24px] bg-ink/5 ${
-                        isOffset
-                          ? "lg:order-2 lg:col-span-7"
-                          : "lg:col-span-8"
+                        isOffset ? "lg:order-2 lg:col-span-7" : "lg:col-span-8"
                       }`}
                     >
                       <Image
@@ -120,9 +110,7 @@ export function FutureDestination({
                       }`}
                     >
                       <div className="flex items-center justify-between border-t border-ink/20 pt-3">
-                        <p className="eyebrow text-quiet">
-                          0{itemIndex + 1}
-                        </p>
+                        <p className="eyebrow text-quiet">0{itemIndex + 1}</p>
                       </div>
 
                       <div>
@@ -147,9 +135,7 @@ export function FutureDestination({
       <section className="mt-24 sm:mt-32">
         <div className="grid gap-10 border-t border-ink/20 pt-5 lg:grid-cols-[minmax(9rem,1fr)_minmax(0,3fr)] lg:gap-8">
           <div>
-            <p className="eyebrow">
-              02 / Learning formats
-            </p>
+            <p className="eyebrow">02 / Learning formats</p>
 
             <h2 className="display-md mt-6 max-w-3xl">
               Choose the format that fits how you learn.
@@ -165,9 +151,7 @@ export function FutureDestination({
                   <article className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
                     <div
                       className={`relative aspect-[16/10] overflow-hidden rounded-[24px] bg-ink/5 ${
-                        isOffset
-                          ? "lg:order-2 lg:col-span-7"
-                          : "lg:col-span-8"
+                        isOffset ? "lg:order-2 lg:col-span-7" : "lg:col-span-8"
                       }`}
                     >
                       <Image
@@ -187,9 +171,7 @@ export function FutureDestination({
                       }`}
                     >
                       <div className="flex items-center justify-between border-t border-ink/20 pt-3">
-                        <p className="eyebrow text-quiet">
-                          0{itemIndex + 1}
-                        </p>
+                        <p className="eyebrow text-quiet">0{itemIndex + 1}</p>
                       </div>
 
                       <div>
@@ -210,20 +192,13 @@ export function FutureDestination({
         </div>
       </section>
 
-      {/* Meet the Instructors + Top Students */}
-      {(instructors.length > 0 || students.length > 0) && (
-        <AcademyPeople
-          instructors={instructors}
-          students={students}
-        />
-      )}
+      {/* Academy instructors */}
+      {instructors.length > 0 && <AcademyPeople instructors={instructors} />}
 
       {/* Registration */}
       <section className="mt-24 border-t border-ink/20 pt-5 pb-20 sm:mt-32">
         <div className="grid gap-8 lg:grid-cols-[minmax(9rem,1fr)_minmax(0,3fr)] lg:gap-8">
-          <p className="eyebrow">
-            IMKON Academy
-          </p>
+          <p className="eyebrow">IMKON Academy</p>
 
           <div>
             <h2 className="display-md max-w-4xl">
@@ -238,6 +213,6 @@ export function FutureDestination({
           </div>
         </div>
       </section>
-    </main>
+    </article>
   );
 }
